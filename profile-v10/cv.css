@@ -134,7 +134,9 @@ a:hover .contact-mark,a:focus-visible .contact-mark {background:var(--navy)}
     font-size:var(--bio-size);letter-spacing:var(--tracking);
     word-spacing:var(--spacing);
   }
+  #about[data-align="full"] .research {letter-spacing:.04em}
   @container (min-width:45rem) {
+    #about[data-align="full"] .research {letter-spacing:.032em}
     #about[data-align="full"]::first-line {letter-spacing:.028em}
   }
 }
@@ -164,17 +166,17 @@ article h4 {font-size:var(--paper-size);font-weight:465;line-height:1.4;text-wra
 .authors {color:var(--muted);margin-top:.3rem;font-size:var(--meta-size);line-height:1.5;font-weight:355;text-wrap:pretty}
 .authors strong {color:#000;font-weight:525}
 
-/* Labels and icons share the same face height, with extra space for touch. */
+/* Use one venue width across papers. Each gap is the hit size minus the visible icon size. */
 .paper-links {
   display:flex;align-items:center;flex-wrap:wrap;
   margin-top:.35rem;gap:0;
   --hit-size:2.25rem;
 }
-.paper-links > * {height:var(--hit-size)}
+.paper-links > * {height:var(--hit-size);flex:none}
 .paper-links .venue {padding-right:calc((var(--hit-size) - var(--mark-size)) / 2);text-decoration:none}
 .paper-links .venue span {
   display:inline-flex;align-items:center;justify-content:center;
-  height:var(--mark-size);min-width:3.9rem;padding:0 .6rem;
+  height:var(--mark-size);width:4.125rem;padding:0 .25rem;
   border-radius:.29rem;background:#000;color:#fff;white-space:nowrap;
   font-size:var(--label-size);font-weight:500;line-height:1;
 }
@@ -269,10 +271,8 @@ details h3 {font-weight:395}
   h2 {font-size:1em;letter-spacing:0}
   .entry {display:block}
   .date {display:block}
-  .paper-links {gap:0}
-  .paper-links .venue {padding-right:.125rem}
-  .paper-links .venue span {min-width:0;padding-inline:.32rem}
-  .paper-links .resource {width:2rem}
+  .paper-links {--hit-size:2rem}
+  .paper-links .venue span {width:3.625rem;padding-inline:.125rem}
 }
 @page {size:A4;margin:14mm}
 @media print {
