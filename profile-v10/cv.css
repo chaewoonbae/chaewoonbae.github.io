@@ -134,9 +134,7 @@ a:hover .contact-mark,a:focus-visible .contact-mark {background:var(--navy)}
     font-size:var(--bio-size);letter-spacing:var(--tracking);
     word-spacing:var(--spacing);
   }
-  #about[data-align="full"] .research {letter-spacing:.04em}
   @container (min-width:45rem) {
-    #about[data-align="full"] .research {letter-spacing:.032em}
     #about[data-align="full"]::first-line {letter-spacing:.028em}
   }
 }
@@ -180,12 +178,13 @@ article h4 {font-size:var(--paper-size);font-weight:465;line-height:1.4;text-wra
   border-radius:.29rem;background:#000;color:#fff;white-space:nowrap;
   font-size:var(--label-size);font-weight:500;line-height:1;
 }
-.paper-links .venue:hover span,.paper-links .venue:focus-visible span {background:var(--navy)}
+.paper-links a.venue:hover span,.paper-links a.venue:focus-visible span {background:var(--navy)}
+.paper-links button.venue {appearance:none;-webkit-appearance:none;font:inherit}
 .paper-links .resource {width:var(--hit-size);appearance:none;-webkit-appearance:none}
 .paper-links .resource .contact-mark {width:var(--mark-size);height:var(--mark-size)}
 .resource .arxiv {padding:.19rem}
-.resource:disabled {opacity:1;cursor:default}
-.resource:disabled .contact-mark {background:#aaa}
+.resource:disabled,.paper-links .venue:disabled {opacity:1;cursor:default}
+.resource:disabled .contact-mark,.paper-links .venue:disabled span {background:#aaa}
 
 .empty {color:var(--muted);font-size:var(--meta-size)}
 .additional {margin-top:var(--section-space);border-top:1px solid var(--hairline)}

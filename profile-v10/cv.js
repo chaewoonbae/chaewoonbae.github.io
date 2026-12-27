@@ -62,7 +62,7 @@ if (bio && window.ResizeObserver && CSS.supports('text-align-last', 'justify')) 
     // Fit this short bio on three to six lines without shrinking the base text.
     // On narrow screens or at high zoom, put readable spacing first.
     if (width >= 20) {
-      const measure = width > 40 ? 43.3 : width > 30.5 ? 32.4 : width > 23.5 ? 24.8 : 20.5;
+      const measure = width > 40 ? 43.3 : width > 30.5 ? 32.4 : width > 23.5 ? 24.8 : 21.6;
       bio.style.setProperty('--bio-size', Math.min(1.125, Math.max(1, width / measure)) + 'rem');
       bio.dataset.align = 'full';
       for (const [letters, words] of [[.012, 0], [0, -.022], [-.008, -.042], [-.017, -.061]]) {
