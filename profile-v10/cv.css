@@ -268,7 +268,7 @@ details .entry:last-child {margin-bottom:1.375rem}
   #about {margin-top:1.25rem}
   h2 {margin-bottom:.875rem}
   #education,.entry {column-gap:.6em}
-  #education h3 {text-wrap:balance}
+  #education .degree-label {display:inline-block;min-width:5.6ch}
   .entry p {text-wrap:balance}
   .year-group {display:block}
   .year {top:0;z-index:1;background:var(--page);padding:.15em 0 .35em;line-height:1.3}
@@ -279,6 +279,10 @@ details .entry:last-child {margin-bottom:1.375rem}
 @media (any-pointer:coarse),screen and (max-width:36rem) {
   :root {--mark-size:1.625rem}
   .paper-links {--hit-size:2.625rem;margin-top:.15rem}
+}
+@media screen and (max-width:23.5rem) {
+  #education h3 {letter-spacing:-.02em}
+  #education .degree-label {min-width:5.36ch}
 }
 @media screen and (max-width:21rem) {
   .resume {width:90%}
