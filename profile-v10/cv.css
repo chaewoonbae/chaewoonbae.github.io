@@ -56,7 +56,6 @@
   --paper-space: 1.5rem;
   --mark-size: 1.5rem;
   --rule: #dcdcdc;
-  --year-rule: #bababa;
   --line-width: 1px;
   color: var(--ink);
   background: var(--page);
@@ -172,12 +171,12 @@ h2 {margin-bottom:1rem}
 .year-group + .year-group {
   margin-top:var(--paper-space);
   padding-top:var(--paper-space);
-  border-top:1px dashed var(--year-rule);
+  border-top:var(--line-width) dashed var(--rule);
 }
 /* Keep 4px dashes and 5px gaps consistent across screen densities. */
 @media screen {
   .year-group + .year-group {
-    border-image:repeating-linear-gradient(to right, var(--year-rule) 0 4px, transparent 4px 9px) 1 0 0;
+    border-image:repeating-linear-gradient(to right, var(--rule) 0 4px, transparent 4px 9px) 1 0 0;
   }
 }
 .year {
