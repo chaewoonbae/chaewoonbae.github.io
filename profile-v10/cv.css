@@ -268,7 +268,11 @@ details .entry:last-child {margin-bottom:1.375rem}
   #about {margin-top:1.25rem}
   h2 {margin-bottom:.875rem}
   #education,.entry {column-gap:.6em}
-  #education .degree-label {display:inline-block;min-width:5.6ch}
+  #education .degree-label {display:inline-block}
+  /* Keep the old first-line wrap points without stretching word spaces.
+     Reserve the extra .14em for the narrower B at the end of the line. */
+  #education h3::before {content:"";float:right;width:.03em;height:1em}
+  #education .bachelors::before {margin-right:.14em}
   .entry p {text-wrap:balance}
   .year-group {display:block}
   .year {top:0;z-index:1;background:var(--page);padding:.15em 0 .35em;line-height:1.3}
@@ -282,7 +286,7 @@ details .entry:last-child {margin-bottom:1.375rem}
 }
 @media screen and (max-width:23.5rem) {
   #education h3 {letter-spacing:-.02em}
-  #education .degree-label {min-width:5.36ch}
+  #education h3::before {width:.04em}
 }
 @media screen and (max-width:21rem) {
   .resume {width:90%}
