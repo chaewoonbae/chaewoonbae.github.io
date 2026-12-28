@@ -56,7 +56,7 @@
   --paper-space: 1.5rem;
   --mark-size: 1.5rem;
   --rule: #dcdcdc;
-  --hairline: #e8e8e8;
+  --year-rule: #bababa;
   --line-width: 1px;
   color: var(--ink);
   background: var(--page);
@@ -152,7 +152,7 @@ a:hover .contact-mark,a:focus-visible .contact-mark {background:var(--navy)}
   }
 }
 @media screen and (min-resolution: 2dppx), screen and (-webkit-min-device-pixel-ratio: 2) {
-  :root {--line-width:.5px;--rule:#c7c7c7;--hairline:#dcdcdc}
+  :root {--line-width:.5px;--rule:#c7c7c7}
 }
 section {margin-top:var(--section-space);scroll-margin-top:1rem}
 h2,summary {
@@ -169,7 +169,17 @@ h2 {margin-bottom:1rem}
 .keep {display:inline-block;max-width:100%}
 .anchor {position:absolute}
 .year-group {display:grid;grid-template-columns:3.5rem minmax(0,1fr);column-gap:.75rem}
-.year-group+.year-group {margin-top:var(--paper-space);padding-top:var(--paper-space);border-top:var(--line-width) solid var(--hairline)}
+.year-group + .year-group {
+  margin-top:var(--paper-space);
+  padding-top:var(--paper-space);
+  border-top:1px dashed var(--year-rule);
+}
+/* Keep 4px dashes and 5px gaps consistent across screen densities. */
+@media screen {
+  .year-group + .year-group {
+    border-image:repeating-linear-gradient(to right, var(--year-rule) 0 4px, transparent 4px 9px) 1 0 0;
+  }
+}
 .year {
   position:-webkit-sticky;position:sticky;top:1.1rem;align-self:start;
   font-variant-numeric:tabular-nums;color:var(--navy);font-size:var(--meta-size);font-weight:420;
