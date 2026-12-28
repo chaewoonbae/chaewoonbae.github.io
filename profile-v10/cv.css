@@ -39,21 +39,25 @@
 }
 :root {
   color-scheme: light;
+  color-scheme: only light;
   --navy: #163d68;
   --page: #fff;
-  --ink: #151515;
+  --ink: #000000;
   --muted: #545454;
   --body-size: 1.0625rem;
-  --section-size: 1.25rem;
-  --paper-size: 1.125rem;
+  --section-size: 1.5rem;
+  --item-size: 1.125rem;
+  --section-icon: 1.375rem;
+  --section-gap: .625rem;
   --meta-size: .9375rem;
-  --label-size: .8125rem;
+  --label-size: .875rem;
   --section-space: 2.5rem;
   --entry-space: 1.25rem;
   --paper-space: 1.5rem;
   --mark-size: 1.5rem;
-  --rule: #909090;
-  --hairline: #d6d6d6;
+  --rule: #dcdcdc;
+  --hairline: #e8e8e8;
+  --line-width: 1px;
   color: var(--ink);
   background: var(--page);
   font: 400 100%/1.34 "Source Sans Pro", "Segoe UI", Arial, sans-serif;
@@ -64,13 +68,22 @@
 @supports (font-variation-settings: normal) {
   :root {font-family: "Source Sans Variable","Source Sans Pro","Segoe UI",Arial,sans-serif; font-weight: 335}
 }
+/* Keep a white page when a preview supplies its own dark canvas. */
+html, body, .cv-paper {
+  color-scheme:light;
+  color-scheme:only light !important;
+  background:#fff !important;
+  color:#000000 !important;
+}
+@media screen {
+  html,body,.cv-paper {min-height:100vh}
+}
+@media print { .cv-paper {min-height:0 !important} }
 * {box-sizing:border-box}
 body,h1,h2,h3,h4,p {margin:0}
 body {container-type:inline-size; overflow-wrap:anywhere}
-h1,h2 {font-weight:455}
-h3,h4 {font-weight:435}
 strong {font-weight:430}
-h3,h4 {font-size:1em}
+.entry h3, article h4 {font-size:var(--item-size);font-weight:435;line-height:1.4}
 a {color:inherit; text-decoration:none; text-underline-offset:.14em; text-decoration-thickness:1px}
 a:hover, a:focus-visible {color:var(--navy); text-decoration:underline}
 a:focus-visible,button:focus-visible,summary:focus-visible {outline:2px solid var(--navy); outline-offset:3px}
@@ -99,7 +112,7 @@ header {
   gap:.2em .84em;align-items:baseline;line-height:1.12;
 }
 .identity h1 {font-size:2.25rem;font-weight:460}
-.identity p {font-size:1.375rem;font-weight:315}
+.identity p {font-size:var(--item-size);font-weight:335;line-height:1.3}
 .portrait {grid-area:portrait;display:block;border-radius:50%;width:100%;height:auto;justify-self:end}
 nav {
   grid-area:links;align-self:start;
@@ -138,30 +151,33 @@ a:hover .contact-mark,a:focus-visible .contact-mark {background:var(--navy)}
     #about[data-align="full"]::first-line {letter-spacing:.028em}
   }
 }
+@media screen and (min-resolution: 2dppx), screen and (-webkit-min-device-pixel-ratio: 2) {
+  :root {--line-width:.5px;--rule:#c7c7c7;--hairline:#dcdcdc}
+}
 section {margin-top:var(--section-space);scroll-margin-top:1rem}
 h2,summary {
-  display:flex;align-items:center;gap:.48em;
-  font-size:var(--section-size);font-weight:450;
-  line-height:1.3;letter-spacing:.01em;color:#101010;
+  display:flex;align-items:center;gap:var(--section-gap);
+  font-size:var(--section-size);font-weight:445;
+  line-height:1.25;letter-spacing:0;color:var(--ink);
 }
-h2 {padding-bottom:.42rem;border-bottom:1px solid var(--rule);margin-bottom:1rem}
-.section-mark {width:1.1em;height:1.1em;padding:.12em .06em;flex:none;fill:currentColor}
+h2 {margin-bottom:1rem}
+.section-mark {width:var(--section-icon);height:var(--section-icon);padding:.14rem .075rem;flex:none;fill:currentColor}
 .entry {display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1em;align-items:baseline}
 .entry p {grid-column:1/-1;margin-top:.15rem;font-size:var(--meta-size);font-weight:350;color:var(--muted)}
 .entry+.entry {margin-top:var(--entry-space)}
-.date {color:var(--muted);font-size:var(--meta-size);font-weight:360;font-variant-numeric:tabular-nums;white-space:nowrap}
+.date {color:var(--muted);font-size:var(--meta-size);font-weight:350;font-variant-numeric:tabular-nums;white-space:nowrap}
 .keep {display:inline-block;max-width:100%}
 .anchor {position:absolute}
 .year-group {display:grid;grid-template-columns:3.5rem minmax(0,1fr);column-gap:.75rem}
-.year-group+.year-group {margin-top:var(--paper-space);padding-top:var(--paper-space);border-top:1px solid var(--hairline)}
+.year-group+.year-group {margin-top:var(--paper-space);padding-top:var(--paper-space);border-top:var(--line-width) solid var(--hairline)}
 .year {
   position:-webkit-sticky;position:sticky;top:1.1rem;align-self:start;
-  font-variant-numeric:tabular-nums;color:var(--navy);font-size:1rem;font-weight:420;
-  line-height:1.575;
+  font-variant-numeric:tabular-nums;color:var(--navy);font-size:var(--meta-size);font-weight:420;
+  line-height:calc(1.4 * var(--item-size));
 }
 article + article {margin-top:calc(var(--paper-space) + .5rem)}
-article h4 {font-size:var(--paper-size);font-weight:465;line-height:1.4;text-wrap:balance}
-.authors {color:var(--muted);margin-top:.3rem;font-size:var(--meta-size);line-height:1.5;font-weight:355;text-wrap:pretty}
+article h4 {text-wrap:balance}
+.authors {color:var(--muted);margin-top:.3rem;font-size:var(--meta-size);line-height:1.5;font-weight:350;text-wrap:pretty}
 .authors strong {color:#000;font-weight:525}
 
 /* Use one venue width across papers. Each gap is the hit size minus the visible icon size. */
@@ -186,9 +202,7 @@ article h4 {font-size:var(--paper-size);font-weight:465;line-height:1.4;text-wra
 .resource:disabled,.paper-links .venue:disabled {opacity:1;cursor:default}
 .resource:disabled .contact-mark,.paper-links .venue:disabled span {background:#aaa}
 
-.empty {color:var(--muted);font-size:var(--meta-size)}
-.additional {margin-top:var(--section-space);border-top:1px solid var(--hairline)}
-details {border-bottom:1px solid var(--hairline);scroll-margin-block:.9rem}
+details {scroll-margin-block:.9rem}
 summary {
   list-style:none;cursor:pointer;min-height:4rem;width:100%;text-align:left;
   padding:.8rem 0;
@@ -196,15 +210,14 @@ summary {
 summary::-webkit-details-marker {display:none}
 summary:hover,details[open] > summary {color:var(--navy)}
 summary::after {
-  content:"";width:.8em;height:.8em;margin:0 .2em 0 auto;flex:none;
+  content:"";width:1rem;height:1rem;margin:0 .25rem 0 auto;flex:none;
   background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,
              linear-gradient(currentColor,currentColor) center/1px 100% no-repeat;
 }
 details[open] summary::after {background-size:100% 1px,0 0}
-details .entry {margin-left:calc(var(--section-size) * 1.58)}
+details .entry {margin-left:calc(var(--section-icon) + var(--section-gap))}
 details .entry+.entry {margin-top:.75rem}
 details .entry:last-child {margin-bottom:1.375rem}
-details h3 {font-weight:395}
 
 @media screen and (max-width:51rem) {
   :root {--body-size:1rem;--section-space:2.25rem}
@@ -222,7 +235,7 @@ details h3 {font-weight:395}
 }
 @media screen and (max-width:36rem) {
   :root {
-    --section-size:1.1875rem;--paper-size:1.0625rem;
+    --section-size:1.375rem;--item-size:1.0625rem;--section-icon:1.3125rem;--section-gap:.5625rem;
     --section-space:2.125rem;--paper-space:1.1875rem;
   }
   .resume {
@@ -231,7 +244,6 @@ details h3 {font-weight:395}
   }
   header {grid-template-columns:minmax(0,1fr) 29%}
   .identity h1 {font-size:clamp(1.61em,7.6vw,2.04em)}
-  .identity p {font-size:clamp(1.075em,4.9vw,1.31em)}
   #about {margin-top:1.25rem}
   h2 {margin-bottom:.875rem}
   .entry {column-gap:.6em}
@@ -244,7 +256,7 @@ details h3 {font-weight:395}
   summary {min-height:3.75rem}
 }
 @media (any-pointer:coarse),screen and (max-width:36rem) {
-  :root {--mark-size:1.625rem;--label-size:.875rem}
+  :root {--mark-size:1.625rem}
   .paper-links {--hit-size:2.625rem;margin-top:.15rem}
 }
 @media screen and (max-width:21rem) {
@@ -255,7 +267,7 @@ details h3 {font-weight:395}
   .entry:not(.brief) {display:block}
   .entry:not(.brief) .date {display:block}
   .identity {display:block}
-  .identity p {margin-top:.22em;font-size:clamp(1.05em,4.9vw,1.31em)}
+  .identity p {margin-top:.22em}
 }
 @container (max-width:36rem) {
   .year-group {display:block}
@@ -264,31 +276,45 @@ details h3 {font-weight:395}
 @container (max-width:19.95rem) {
   header {grid-template-areas:"portrait" "identity" "links";grid-template-columns:minmax(0,1fr)}
   .portrait {justify-self:start;width:4.4em}
-  .identity h1 {font-size:1.375em}
+  .identity h1 {font-size:1.56rem}
   nav {margin:0;width:100%}
   nav .contact-mark {width:min(1.4rem,12vw);height:min(1.4rem,12vw);padding:min(.22rem,1.8vw)}
-  h2 {font-size:1em;letter-spacing:0}
+  h2,summary {gap:.4rem}
+  summary::after {margin-right:0}
   .entry {display:block}
   .date {display:block}
   .paper-links {--hit-size:2rem}
   .paper-links .venue span {width:3.625rem;padding-inline:.125rem}
 }
+
+/* One shared divider between sections, above the next heading. */
+@media screen {
+  section,.additional {
+    margin-top:calc(var(--section-space) * .7);
+    border-top:var(--line-width) solid var(--rule);
+  }
+  section {padding-top:calc(var(--section-space) * .62);scroll-margin-top:0}
+  details {border-bottom:var(--line-width) solid var(--rule)}
+}
+
 @page {size:A4;margin:14mm}
 @media print {
   :root {
     --page:#fff;--section-space:1.05rem;--entry-space:.5rem;--paper-space:.6rem;
-    --meta-size:9.75pt;--label-size:8.75pt;--section-size:12.75pt;--paper-size:11.5pt;
+    --meta-size:9.75pt;--label-size:8.75pt;--section-size:14pt;--item-size:11pt;
+    --section-icon:13pt;--section-gap:6pt;
     --mark-size:1.25rem;color:#000
   }
   .resume {width:100%;max-width:none;font-size:10.6pt;line-height:1.27;padding:0}
   .skip,summary::after {display:none}
+  .identity h1 {font-size:22pt}
   .additional,details {border:0}
   details {margin:1em 0 0}
   details .entry {margin:.5em 0}
   summary {min-height:0;border-bottom:1px solid var(--rule);padding:0 0 .2em;margin-bottom:.55em}
   header,.entry,article,details {break-inside:avoid}
   .year {position:static}
-  h2 {break-after:avoid}
+  h2 {break-after:avoid;border-bottom:1px solid var(--rule)}
   #about {margin-top:.7rem;line-height:1.4}
   h2 {padding-bottom:.2em;margin-bottom:.55em}
   details .entry:last-child {margin-bottom:.5em}
