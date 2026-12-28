@@ -161,22 +161,30 @@ h2,summary {
 }
 h2 {margin-bottom:1rem}
 .section-mark {width:var(--section-icon);height:var(--section-icon);padding:.14rem .075rem;flex:none;fill:currentColor}
-.entry {display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1em;align-items:baseline}
+.entry {display:grid;grid-template-columns:minmax(0,1fr) max-content;column-gap:1em;align-items:baseline}
 .entry p {grid-column:1/-1;margin-top:.15rem;font-size:var(--meta-size);font-weight:350;color:var(--muted)}
 .entry+.entry {margin-top:var(--entry-space)}
-.date {color:var(--muted);font-size:var(--meta-size);font-weight:350;font-variant-numeric:tabular-nums;white-space:nowrap}
+.date {justify-self:end;text-align:right;color:var(--muted);font-size:var(--meta-size);font-weight:350;font-variant-numeric:tabular-nums;white-space:nowrap}
 .keep {display:inline-block;max-width:100%}
 .anchor {position:absolute}
 .year-group {display:grid;grid-template-columns:3.5rem minmax(0,1fr);column-gap:.75rem}
-.year-group + .year-group {
-  margin-top:var(--paper-space);
-  padding-top:var(--paper-space);
+/* A normal rule with gaps cut out, using the same stroke as the section rules. */
+.year-group + .year-group {margin-top:var(--paper-space)}
+.year-group + .year-group::before {
+  content:"";
+  display:block;
+  grid-column:1/-1;
+  margin-bottom:var(--paper-space);
   border-top:var(--line-width) dashed var(--rule);
 }
-/* Keep 4px dashes and 5px gaps consistent across screen densities. */
 @media screen {
-  .year-group + .year-group {
-    border-image:repeating-linear-gradient(to right, var(--rule) 0 4px, transparent 4px 9px) 1 0 0;
+  @supports (mask-image:linear-gradient(black,transparent)) or (-webkit-mask-image:linear-gradient(black,transparent)) {
+    .year-group + .year-group::before {
+      --gaps:repeating-linear-gradient(to right, #000 0 3px, transparent 3px 9px);
+      border-top-style:solid;
+      -webkit-mask-image:var(--gaps);
+      mask-image:var(--gaps);
+    }
   }
 }
 .year {
@@ -238,8 +246,6 @@ details .entry:last-child {margin-bottom:1.375rem}
   .identity {display:block}
   .identity p {margin-top:.23em}
   .portrait {max-width:7em}
-  .entry:not(.brief) {display:block}
-  .entry:not(.brief) .date {display:block;margin-top:.18rem}
   .year-group {grid-template-columns:2.8rem minmax(0,1fr);column-gap:.55rem}
 }
 @media screen and (max-width:36rem) {
@@ -273,8 +279,6 @@ details .entry:last-child {margin-bottom:1.375rem}
   .identity h1 {font-size:1.56em}
 }
 @container (max-width:46rem) {
-  .entry:not(.brief) {display:block}
-  .entry:not(.brief) .date {display:block}
   .identity {display:block}
   .identity p {margin-top:.22em}
 }
@@ -290,8 +294,6 @@ details .entry:last-child {margin-bottom:1.375rem}
   nav .contact-mark {width:min(1.4rem,12vw);height:min(1.4rem,12vw);padding:min(.22rem,1.8vw)}
   h2,summary {gap:.4rem}
   summary::after {margin-right:0}
-  .entry {display:block}
-  .date {display:block}
   .paper-links {--hit-size:2rem}
   .paper-links .venue span {width:3.625rem;padding-inline:.125rem}
 }
