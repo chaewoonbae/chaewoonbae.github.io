@@ -202,6 +202,7 @@ article + article {margin-top:calc(var(--paper-space) + .5rem)}
 article h4 {text-wrap:balance}
 .authors {color:var(--muted);margin-top:.3rem;font-size:var(--meta-size);line-height:1.5;font-weight:350;text-wrap:pretty}
 .authors strong {color:#000;font-weight:525}
+.publication-note {margin-top:1rem;color:var(--muted);font-size:var(--label-size);font-weight:350}
 
 /* Use one venue width across papers. Each gap is the hit size minus the visible icon size. */
 .paper-links {
@@ -221,7 +222,7 @@ article h4 {text-wrap:balance}
 .paper-links button.venue {appearance:none;-webkit-appearance:none;font:inherit}
 .paper-links .resource {width:var(--hit-size);appearance:none;-webkit-appearance:none}
 .paper-links .resource .contact-mark {width:var(--mark-size);height:var(--mark-size)}
-.resource .arxiv {padding:.19rem}
+.resource .arxiv,.resource .alphaxiv {padding:.19rem}
 .resource:disabled,.paper-links .venue:disabled {opacity:1;cursor:default}
 .resource:disabled .contact-mark,.paper-links .venue:disabled span {background:#aaa}
 
